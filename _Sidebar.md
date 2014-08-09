@@ -1,0 +1,1 @@
+[[logger-slf4j]]
