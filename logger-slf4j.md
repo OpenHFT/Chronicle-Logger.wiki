@@ -14,7 +14,6 @@ append        |                                          | true, false          
 format        | write log as text or binary              | binary, text                     | yes
 binaryFormat  | format or serialize log arguments        | formatted, serialized            | no
 dateFormat    | the date format for text loggers         |                                  | no 
-synchronous   | synchronous mode                         | true, false                      | yes
 
 The default configuration needs slf4j.chronicle as prefix but you can set per-logger settings using slf4j.chronicle.logger as prefix, here an example:
 
@@ -47,8 +46,8 @@ The configuration of chronicle-slf4j supports variable interpolation where the v
 
 Predefined values are:
   * pid which will replaced by the process id
-  * today wich will be replaced by the current date (yyyyMMdd)
+  * today which will be replaced by the current date (yyyyMMdd)
 
 ###Notes
   * Loggers are not hierarchical grouped so my.domain.package.MyClass1 and my.domain are two distinct entities.
-  * The _path_ is used to track the underlying VanillaChronicle so two loggers configured with the same _path_ will share the same Chronicle  
+  * The _path_ is used to track the underlying Chronicle so two loggers configured with the same _path_ will share the same Chronicle  
