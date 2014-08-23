@@ -1,6 +1,3 @@
-chronicle-slf4j
-================
-
 To configure this sl4j binding you need to specify the location of a properties files via system properties:
 ```
 -Dslf4j.chronicle.properties=${pathOfYourPropertiesFile}
