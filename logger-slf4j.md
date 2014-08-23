@@ -10,8 +10,8 @@ The following properties are supported to configure the behavior of the logger:
 type          | the type of the underlying Chronicle     | indexed, vanilla                 | no
 path          | the base directory of a Chronicle        |                                  | yes
 level         | the default log level                    | trace, debug, info, warn, error  | yes
-append        |                                          | true, false                      | yes
-format        | write log as text or binary              | binary, text                     | yes
+append        |                                          | true, false                      | yes (if a specific path is defined)
+format        | write log as text or binary              | binary, text                     | yes (if a specific path is defined)
 binaryFormat  | format or serialize log arguments        | formatted, serialized            | no
 dateFormat    | the date format for text loggers         |                                  | no 
 
