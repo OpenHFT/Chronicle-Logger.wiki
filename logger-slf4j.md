@@ -19,26 +19,26 @@ The default configuration needs slf4j.chronicle as prefix but you can set per-lo
 
 ```properties
 # default
-slf4j.chronicle.base         = ${java.io.tmpdir}/chronicle/${today}/${pid}
+slf4j.chronicle.base                  = ${java.io.tmpdir}/chronicle/${today}/${pid}
 
 # logger : root
-slf4j.chronicle.type         = vanilla
-slf4j.chronicle.path         = ${slf4j.chronicle.base}/main
-slf4j.chronicle.level        = debug
-slf4j.chronicle.shortName    = false
-slf4j.chronicle.append       = false
-slf4j.chronicle.format       = binary
-slf4j.chronicle.binaryFormat = formatted
+slf4j.chronicle.type                  = vanilla
+slf4j.chronicle.path                  = ${slf4j.chronicle.base}/main
+slf4j.chronicle.level                 = debug
+slf4j.chronicle.shortName             = false
+slf4j.chronicle.append                = false
+slf4j.chronicle.format                = binary
+slf4j.chronicle.binaryFormat          = formatted
 
-# logger : Logger1
-slf4j.chronicle.logger.Logger1.path           = ${slf4j.chronicle.base}/logger_1
-slf4j.chronicle.logger.Logger1.level          = info
+# logger : L1 (binary)
+slf4j.chronicle.logger.L1.path        = ${slf4j.chronicle.base}/L1
+slf4j.chronicle.logger.L1.level       = info
 
-# logger : TextLogger
-slf4j.chronicle.logger.TextLogger.path        = ${slf4j.chronicle.base}/text
-slf4j.chronicle.logger.TextLogger.level       = debug
-slf4j.chronicle.logger.TextLogger.format      = text
-slf4j.chronicle.logger.TextLogger.dateFormat  = yyyyMMdd-HHmmss-S
+# logger : T1 (text)
+slf4j.chronicle.logger.T1.path        = ${slf4j.chronicle.base}/T1
+slf4j.chronicle.logger.T1.level       = debug
+slf4j.chronicle.logger.T1.format      = text
+slf4j.chronicle.logger.T1.dateFormat  = yyyyMMdd-HHmmss-S
 ```
 
 
@@ -47,6 +47,18 @@ The configuration of chronicle-slf4j supports variable interpolation where the v
 Predefined values are:
   * pid which will replaced by the process id
   * today which will be replaced by the current date (yyyyMMdd)
+
+
+By default the underlying Chronicle is set up using the default configuration but you can tweak it via slf4j.chronicle.config prefix where the name after the prefix should be the name of the related ChronicleConfig or VanillaChronicleConfig setter (depending of the value set for slf4j.chronicle.type) i.e:
+
+```properties
+slf4j.chronicle.config.type              = DEFAULT
+slf4j.chronicle.config.indexFileCapacity = 128
+slf4j.chronicle.config.dataBlockSize     = 256
+slf4j.chronicle.config.synchronousMode   = true
+```
+
+The only exception is the property slf4j.chronicle.config.type which does not have any related setter in ChronicleConfig or VanillaChronicleConfig but is a special property that define the configuration to start from and if omitted DEFAULT is used.
 
 ###Notes
   * Loggers are not hierarchical grouped so my.domain.package.MyClass1 and my.domain are two distinct entities.
