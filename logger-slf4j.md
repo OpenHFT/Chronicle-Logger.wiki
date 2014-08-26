@@ -52,13 +52,13 @@ Predefined values are:
 By default the underlying Chronicle is set up using the default configuration but you can tweak it via slf4j.chronicle.config prefix where the name after the prefix should be the name of the related ChronicleConfig or VanillaChronicleConfig setter (depending of the value set for slf4j.chronicle.type) i.e:
 
 ```properties
-slf4j.chronicle.config.type              = DEFAULT
 slf4j.chronicle.config.indexFileCapacity = 128
 slf4j.chronicle.config.dataBlockSize     = 256
 slf4j.chronicle.config.synchronousMode   = true
 ```
 
-The only exception is the property slf4j.chronicle.config.type which does not have any related setter in ChronicleConfig or VanillaChronicleConfig but is a special property that define the configuration to start from and if omitted DEFAULT is used.
+The parameters will change those defined by the default configuration (ChronicleConfig.DEFAULT or VanillaChronicleConfig.DEFAULT).
+
 
 ###Notes
   * Loggers are not hierarchical grouped so my.domain.package.MyClass1 and my.domain are two distinct entities.
