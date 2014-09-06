@@ -5,7 +5,6 @@ The chronicle-logger-logback module provides four appender for Logback targeting
   * BinaryVanillaChronicleAppender
   * TextVanillaChronicleAppender
 
-
 ### Configuration
 
 * BinaryIndexedChronicleAppender
