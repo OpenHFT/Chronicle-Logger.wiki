@@ -1,1 +1,1 @@
-Chronicle Logger
+Home
